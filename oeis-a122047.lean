@@ -54,9 +54,9 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a122047.main := by
         + C 1 * X ^ 8 := by
       simp only [map_one, map_ofNat]
       ring
-    rw [mul_assoc, hD, show (X ^ 2 : PowerSeries ℚ) = C 1 * X ^ 2 by simp]
+    rw [mul_assoc, hD]
     ext n
-    simp only [mul_add, mul_sub, map_add, map_sub, cX, coeff_C_mul_X_pow]
+    simp only [mul_add, mul_sub, map_add, map_sub, cX, coeff_X_pow]
     rcases Nat.lt_or_ge n 8 with h | h
     · interval_cases n <;> norm_num [a]
     · obtain ⟨m, rfl⟩ : ∃ m, n = m + 8 := ⟨n - 8, by omega⟩
