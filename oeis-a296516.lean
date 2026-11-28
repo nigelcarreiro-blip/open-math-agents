@@ -16,11 +16,16 @@ open PowerSeries OMA.S_oeis_a296516
 
 theorem rec7 (m : ℕ) : a (m + 8) = 7 * a (m + 7) - 18 * a (m + 6) + 20 * a (m + 5)
     - 6 * a (m + 4) - 6 * a (m + 3) + 5 * a (m + 2) - a (m + 1) := by
+  have hs : ∀ n, (Nat.fib (n + 4) : ℚ) = 3 * Nat.fib (n + 2) - Nat.fib n := fun n => by
+    simp only [Nat.fib_add_two]
+    push_cast
+    ring
+  have ht : ∀ n, (Nat.fib (n + 2) : ℚ) = Nat.fib (n + 1) + Nat.fib n := fun n => by
+    rw [Nat.fib_add_two]
+    push_cast
+    ring
   simp only [a, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte]
-  simp only [show ∀ j, 2 * (m + j) + 1 = 2 * m + (2 * j + 1) from fun j => by ring,
-    Nat.fib_add_two, Nat.reduceMul, Nat.reduceAdd]
-  push_cast
-  ring
+  linear_combination (norm := ring_nf) (1 / 2 : ℚ) * (hs (2 * (m + 6) + 1) - 4 * hs (2 * (m + 5) + 1) + 5 * hs (2 * (m + 4) + 1) - hs (2 * (m + 3) + 1) - 2 * hs (2 * (m + 2) + 1) + hs (2 * (m + 1) + 1) + ht (m + 6 + 2) - 6 * ht (m + 5 + 2) + 13 * ht (m + 4 + 2) - 13 * ht (m + 3 + 2) + 6 * ht (m + 2 + 2) - ht (m + 1 + 2))
 
 theorem cX (f : ℕ → ℚ) (c : ℚ) (n k : ℕ) :
     coeff n (PowerSeries.mk f * (C c * X ^ k)) = if k ≤ n then c * f (n - k) else 0 := by
