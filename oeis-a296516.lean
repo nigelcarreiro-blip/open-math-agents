@@ -24,7 +24,8 @@ theorem rec7 (m : ℕ) : a (m + 8) = 7 * a (m + 7) - 18 * a (m + 6) + 20 * a (m 
     rw [Nat.fib_add_two]
     push_cast
     ring
-  simp only [a, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, and_false, ↓reduceIte]
+  simp only [a, Nat.add_eq_zero_iff, OfNat.ofNat_ne_zero, one_ne_zero, and_false, ↓reduceIte]
+  push_cast
   linear_combination (norm := ring_nf) (1 / 2 : ℚ) * (hs (2 * (m + 6) + 1) - 4 * hs (2 * (m + 5) + 1) + 5 * hs (2 * (m + 4) + 1) - hs (2 * (m + 3) + 1) - 2 * hs (2 * (m + 2) + 1) + hs (2 * (m + 1) + 1) + ht (m + 6 + 2) - 6 * ht (m + 5 + 2) + 13 * ht (m + 4 + 2) - 13 * ht (m + 3 + 2) + 6 * ht (m + 2 + 2) - ht (m + 1 + 2))
 
 theorem cX (f : ℕ → ℚ) (c : ℚ) (n k : ℕ) :
