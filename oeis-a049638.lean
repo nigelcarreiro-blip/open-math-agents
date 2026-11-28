@@ -54,7 +54,9 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a049638.main := by
   ext n
   simp only [mul_add, mul_sub, map_add, map_sub, cX, coeff_C_mul_X_pow]
   rcases Nat.lt_or_ge n 6 with h | h
-  · interval_cases n <;> simp [a, T, Finset.sum_range_succ] <;> norm_num
+  · obtain ⟨v0, v1, v2, v3, v4, v5⟩ : a 0 = 2 ∧ a 1 = 7 ∧ a 2 = 9 ∧ a 3 = 12 ∧ a 4 = 14 ∧
+        a 5 = 18 := by decide
+    interval_cases n <;> simp [v0, v1, v2, v3, v4, v5] <;> norm_num
   · obtain ⟨m, rfl⟩ : ∃ m, n = m + 6 := ⟨n - 6, by omega⟩
     have e1 : a (m + 6) = a (m + 5) + 5 - row (m + 6) := a_succ (m + 5)
     have e2 : a (m + 5) = a (m + 4) + 5 - row (m + 5) := a_succ (m + 4)
