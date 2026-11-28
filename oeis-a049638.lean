@@ -56,10 +56,10 @@ theorem OMA.solution : type_of% @OMA.S_oeis_a049638.main := by
   rcases Nat.lt_or_ge n 6 with h | h
   · interval_cases n <;> simp [a, T, Finset.sum_range_succ] <;> norm_num
   · obtain ⟨m, rfl⟩ : ∃ m, n = m + 6 := ⟨n - 6, by omega⟩
-    have e1 := a_succ (m + 5)
-    have e2 := a_succ (m + 4)
-    have e3 := a_succ (m + 2)
-    have e4 := a_succ (m + 1)
+    have e1 : a (m + 6) = a (m + 5) + 5 - row (m + 6) := a_succ (m + 5)
+    have e2 : a (m + 5) = a (m + 4) + 5 - row (m + 5) := a_succ (m + 4)
+    have e3 : a (m + 3) = a (m + 2) + 5 - row (m + 3) := a_succ (m + 2)
+    have e4 : a (m + 2) = a (m + 1) + 5 - row (m + 2) := a_succ (m + 1)
     have r1 := row_eq (m + 6) (by omega)
     have r2 := row_eq (m + 5) (by omega)
     have r3 := row_eq (m + 3) (by omega)
