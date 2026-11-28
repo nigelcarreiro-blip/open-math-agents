@@ -44,26 +44,28 @@ theorem recur (m : ℕ) :
   push_cast at h0 h1 h2
   linarith
 
-theorem coeff_mk_mul_X_pow (f : ℕ → ℚ) (n k : ℕ) :
-    coeff n (PowerSeries.mk f * X ^ k) = if k ≤ n then f (n - k) else 0 := by
-  rw [coeff_mul_X_pow', coeff_mk]
+theorem cX (f : ℕ → ℚ) (c : ℚ) (n k : ℕ) :
+    coeff n (PowerSeries.mk f * (C c * X ^ k)) = if k ≤ n then c * f (n - k) else 0 := by
+  rw [mul_left_comm, coeff_C_mul, coeff_mul_X_pow', coeff_mk]
+  split_ifs <;> simp
 
 end OMAA290744Helpers
 
-open PowerSeries OMAA290744Helpers in
+open PowerSeries OMA.S_oeis_a290744 OMAA290744Helpers in
 theorem OMA.solution : type_of% @OMA.S_oeis_a290744.main := by
   refine ⟨?_, fun n hn => ?_⟩
   · have hD : ((1 - X) ^ 3 * (1 + X + X ^ 2 + X ^ 3 + X ^ 4) : PowerSeries ℚ) =
-        X ^ 0 - X ^ 1 - X ^ 1 + X ^ 2 - X ^ 5 + X ^ 6 + X ^ 6 - X ^ 7 := by ring
+        C 1 * X ^ 0 - C 2 * X ^ 1 + C 1 * X ^ 2 - C 1 * X ^ 5 + C 2 * X ^ 6 - C 1 * X ^ 7 := by
+      simp only [map_one, map_ofNat]
+      ring
     have hN : (X * (5 - 4 * X + X ^ 2 + X ^ 3 + X ^ 4 - 5 * X ^ 5 + 5 * X ^ 6) : PowerSeries ℚ) =
-        5 • X ^ 1 - 4 • X ^ 2 + X ^ 3 + X ^ 4 + X ^ 5 - 5 • X ^ 6 + 5 • X ^ 7 := by
-      simp only [nsmul_eq_mul]
-      push_cast
+        C 5 * X ^ 1 - C 4 * X ^ 2 + C 1 * X ^ 3 + C 1 * X ^ 4 + C 1 * X ^ 5 - C 5 * X ^ 6
+          + C 5 * X ^ 7 := by
+      simp only [map_one, map_ofNat]
       ring
     rw [hD, hN]
     ext n
-    simp only [mul_add, mul_sub, map_add, map_sub, map_nsmul, coeff_mk_mul_X_pow, coeff_X_pow,
-      nsmul_eq_mul]
+    simp only [mul_add, mul_sub, map_add, map_sub, cX, coeff_C_mul_X_pow]
     rcases Nat.lt_or_ge n 8 with h | h
     · interval_cases n <;> norm_num [b, a, Nat.choose]
     · obtain ⟨m, rfl⟩ : ∃ m, n = m + 8 := ⟨n - 8, by omega⟩
